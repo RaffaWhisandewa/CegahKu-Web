@@ -1,0 +1,192 @@
+[
+ {
+  "id": "s-501",
+  "pasien": "Maya Sari",
+  "kontak": "0812-0000-3501",
+  "kondisi": "Persalinan",
+  "alamat": "RT 03/RW 02",
+  "desa": "Desa Karanganyar",
+  "catatan": "Kontraksi teratur tiap 5 menit, anak kedua.",
+  "x": 35,
+  "y": 80,
+  "waktu": "2026-12-18T08:12:00+07:00",
+  "status": "Baru",
+  "log": [
+   {
+    "status": "Baru",
+    "waktu": "2026-12-18T08:12:00+07:00"
+   }
+  ]
+ },
+ {
+  "id": "s-502",
+  "pasien": "Endang Lestari",
+  "kontak": "0812-0000-3502",
+  "kondisi": "Kejadian darurat",
+  "alamat": "Dusun Ngemplak",
+  "desa": "Desa Sidomulyo",
+  "catatan": "Balita jatuh dari tangga, pelipis berdarah.",
+  "x": 12,
+  "y": 35,
+  "waktu": "2026-12-18T07:40:00+07:00",
+  "status": "Ambulans berangkat",
+  "log": [
+   {
+    "status": "Baru",
+    "waktu": "2026-12-18T07:40:00+07:00"
+   },
+   {
+    "status": "Diterima",
+    "waktu": "2026-12-18T07:42:00+07:00"
+   },
+   {
+    "status": "Ambulans berangkat",
+    "waktu": "2026-12-18T07:47:00+07:00"
+   }
+  ]
+ },
+ {
+  "id": "s-491",
+  "pasien": "Sri Wahyuni",
+  "kontak": "0812-0000-3591",
+  "kondisi": "Persalinan",
+  "alamat": "RT 01/RW 01",
+  "desa": "Desa Tegalsari",
+  "catatan": "",
+  "x": 50,
+  "y": 50,
+  "waktu": "2026-12-18T02:15:00+07:00",
+  "status": "Selesai",
+  "log": [
+   {
+    "status": "Baru",
+    "waktu": "2026-12-18T02:15:00+07:00"
+   },
+   {
+    "status": "Diterima",
+    "waktu": "2026-12-18T02:17:00+07:00"
+   },
+   {
+    "status": "Ambulans berangkat",
+    "waktu": "2026-12-18T02:21:00+07:00"
+   },
+   {
+    "status": "Pasien dijemput",
+    "waktu": "2026-12-18T02:39:00+07:00"
+   },
+   {
+    "status": "Selesai",
+    "waktu": "2026-12-18T03:05:00+07:00"
+   }
+  ],
+  "selesai": "2026-12-18T03:05:00+07:00"
+ },
+ {
+  "id": "s-487",
+  "pasien": "Tutik Rahayu",
+  "kontak": "0812-0000-3587",
+  "kondisi": "Kejadian darurat",
+  "alamat": "RT 01/RW 01",
+  "desa": "Desa Mekarsari",
+  "catatan": "",
+  "x": 50,
+  "y": 50,
+  "waktu": "2026-12-17T21:05:00+07:00",
+  "status": "Selesai",
+  "log": [
+   {
+    "status": "Baru",
+    "waktu": "2026-12-17T21:05:00+07:00"
+   },
+   {
+    "status": "Diterima",
+    "waktu": "2026-12-17T21:08:00+07:00"
+   },
+   {
+    "status": "Ambulans berangkat",
+    "waktu": "2026-12-17T21:13:00+07:00"
+   },
+   {
+    "status": "Pasien dijemput",
+    "waktu": "2026-12-17T21:36:00+07:00"
+   },
+   {
+    "status": "Selesai",
+    "waktu": "2026-12-17T22:00:00+07:00"
+   }
+  ],
+  "selesai": "2026-12-17T22:00:00+07:00"
+ },
+ {
+  "id": "s-480",
+  "pasien": "Dina Marlina",
+  "kontak": "0812-0000-3580",
+  "kondisi": "Persalinan",
+  "alamat": "RT 01/RW 01",
+  "desa": "Desa Sumberagung",
+  "catatan": "",
+  "x": 50,
+  "y": 50,
+  "waktu": "2026-12-17T09:40:00+07:00",
+  "status": "Selesai",
+  "log": [
+   {
+    "status": "Baru",
+    "waktu": "2026-12-17T09:40:00+07:00"
+   },
+   {
+    "status": "Diterima",
+    "waktu": "2026-12-17T09:41:00+07:00"
+   },
+   {
+    "status": "Ambulans berangkat",
+    "waktu": "2026-12-17T09:45:00+07:00"
+   },
+   {
+    "status": "Pasien dijemput",
+    "waktu": "2026-12-17T10:02:00+07:00"
+   },
+   {
+    "status": "Selesai",
+    "waktu": "2026-12-17T10:28:00+07:00"
+   }
+  ],
+  "selesai": "2026-12-17T10:28:00+07:00"
+ },
+ {
+  "id": "s-472",
+  "pasien": "Ika Pratiwi",
+  "kontak": "0812-0000-3572",
+  "kondisi": "Persalinan",
+  "alamat": "RT 01/RW 01",
+  "desa": "Desa Karanganyar",
+  "catatan": "",
+  "x": 50,
+  "y": 50,
+  "waktu": "2026-12-16T14:20:00+07:00",
+  "status": "Selesai",
+  "log": [
+   {
+    "status": "Baru",
+    "waktu": "2026-12-16T14:20:00+07:00"
+   },
+   {
+    "status": "Diterima",
+    "waktu": "2026-12-16T14:24:00+07:00"
+   },
+   {
+    "status": "Ambulans berangkat",
+    "waktu": "2026-12-16T14:29:00+07:00"
+   },
+   {
+    "status": "Pasien dijemput",
+    "waktu": "2026-12-16T14:55:00+07:00"
+   },
+   {
+    "status": "Selesai",
+    "waktu": "2026-12-16T15:30:00+07:00"
+   }
+  ],
+  "selesai": "2026-12-16T15:30:00+07:00"
+ }
+]

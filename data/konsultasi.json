@@ -1,0 +1,495 @@
+[
+ {
+  "id": "k-101",
+  "dokterId": "dok-1",
+  "status": "menunggu",
+  "risiko": "merah",
+  "masuk": "2026-12-18T07:48:00+07:00",
+  "ibu": "Siti Rahmawati",
+  "kontak": "0812-0000-1101",
+  "anak": "Raka",
+  "jk": "L",
+  "usiaBulan": 14,
+  "desa": "Desa Sumberagung",
+  "tinggiIbu": 147,
+  "lahir": {
+   "bb": 2.4,
+   "pb": 46.5,
+   "usiaKehamilan": 37
+  },
+  "keluhan": "Tinggi Raka tidak naik dua bulan terakhir, susah makan sayur.",
+  "izinData": true,
+  "kurva": [
+   {
+    "bulan": 9,
+    "tb": 68.0,
+    "z": -1.6
+   },
+   {
+    "bulan": 10,
+    "tb": 69.0,
+    "z": -1.7
+   },
+   {
+    "bulan": 11,
+    "tb": 69.6,
+    "z": -1.9
+   },
+   {
+    "bulan": 12,
+    "tb": 70.1,
+    "z": -2.1
+   },
+   {
+    "bulan": 13,
+    "tb": 70.5,
+    "z": -2.3
+   },
+   {
+    "bulan": 14,
+    "tb": 70.9,
+    "z": -2.4
+   }
+  ],
+  "makan": [
+   0,
+   5
+  ],
+  "pesan": [
+   {
+    "dari": "pasien",
+    "teks": "Selamat pagi dok. Tinggi Raka di aplikasi merah dan tidak naik dua bulan ini. Dia susah sekali makan sayur, maunya nasi kecap.",
+    "waktu": "2026-12-18T07:48:00+07:00"
+   }
+  ],
+  "catatan": []
+ },
+ {
+  "id": "k-102",
+  "dokterId": "dok-1",
+  "status": "menunggu",
+  "risiko": "kuning",
+  "masuk": "2026-12-18T08:05:00+07:00",
+  "ibu": "Rina Oktaviani",
+  "kontak": "0812-0000-1102",
+  "anak": "Alya",
+  "jk": "P",
+  "usiaBulan": 7,
+  "desa": "Desa Mekarsari",
+  "tinggiIbu": 152,
+  "lahir": {
+   "bb": 2.9,
+   "pb": 48.0,
+   "usiaKehamilan": 38
+  },
+  "keluhan": "Baru mulai MP-ASI, bingung tekstur yang cocok.",
+  "izinData": true,
+  "kurva": [
+   {
+    "bulan": 3,
+    "tb": 59.0,
+    "z": -0.9
+   },
+   {
+    "bulan": 4,
+    "tb": 61.2,
+    "z": -1.0
+   },
+   {
+    "bulan": 5,
+    "tb": 62.8,
+    "z": -1.2
+   },
+   {
+    "bulan": 6,
+    "tb": 64.0,
+    "z": -1.3
+   },
+   {
+    "bulan": 7,
+    "tb": 65.1,
+    "z": -1.4
+   }
+  ],
+  "makan": [
+   0,
+   2,
+   4
+  ],
+  "pesan": [
+   {
+    "dari": "pasien",
+    "teks": "Dok, Alya sudah 7 bulan dan baru mulai MP-ASI minggu lalu. Bubur saring masih boleh atau sudah harus lebih kasar?",
+    "waktu": "2026-12-18T08:05:00+07:00"
+   }
+  ],
+  "catatan": []
+ },
+ {
+  "id": "k-103",
+  "dokterId": "dok-1",
+  "status": "dibalas",
+  "risiko": "merah",
+  "masuk": "2026-12-17T19:20:00+07:00",
+  "ibu": "Wahyuni Saputri",
+  "kontak": "0812-0000-1103",
+  "anak": "Dimas",
+  "jk": "L",
+  "usiaBulan": 22,
+  "desa": "Desa Karanganyar",
+  "tinggiIbu": 149,
+  "lahir": {
+   "bb": 2.3,
+   "pb": 46.0,
+   "usiaKehamilan": 36
+  },
+  "keluhan": "Sering diare, berat turun.",
+  "izinData": true,
+  "kurva": [
+   {
+    "bulan": 17,
+    "tb": 76.0,
+    "z": -2.0
+   },
+   {
+    "bulan": 18,
+    "tb": 76.5,
+    "z": -2.1
+   },
+   {
+    "bulan": 19,
+    "tb": 77.0,
+    "z": -2.2
+   },
+   {
+    "bulan": 20,
+    "tb": 77.4,
+    "z": -2.3
+   },
+   {
+    "bulan": 21,
+    "tb": 77.6,
+    "z": -2.5
+   },
+   {
+    "bulan": 22,
+    "tb": 77.9,
+    "z": -2.6
+   }
+  ],
+  "makan": [
+   0,
+   1,
+   5
+  ],
+  "pesan": [
+   {
+    "dari": "pasien",
+    "teks": "Dimas diare sudah 3 hari dok, beratnya turun.",
+    "waktu": "2026-12-17T19:20:00+07:00"
+   },
+   {
+    "dari": "dokter",
+    "teks": "Bu, beri oralit sedikit-sedikit tiap habis BAB dan tetap beri makan. Kalau lemas atau tidak mau minum, segera ke puskesmas.",
+    "waktu": "2026-12-17T19:45:00+07:00"
+   },
+   {
+    "dari": "pasien",
+    "teks": "Sudah mendingan dok, tapi makannya masih sedikit.",
+    "waktu": "2026-12-18T07:30:00+07:00"
+   }
+  ],
+  "catatan": [
+   {
+    "teks": "Diare akut tanpa tanda dehidrasi berat. Oralit dan zinc 10 hari. Kontrol berat minggu depan; kurva di bawah −2 SD, pertimbangkan rujukan ke poli anak.",
+    "oleh": "dr. Ratna Prameswari",
+    "waktu": "2026-12-17T19:50:00+07:00"
+   }
+  ]
+ },
+ {
+  "id": "k-104",
+  "dokterId": "dok-1",
+  "status": "dibalas",
+  "risiko": "kuning",
+  "masuk": "2026-12-16T15:10:00+07:00",
+  "ibu": "Fitri Handayani",
+  "kontak": "0812-0000-1104",
+  "anak": "Nayla",
+  "jk": "P",
+  "usiaBulan": 30,
+  "desa": "Desa Tegalsari",
+  "tinggiIbu": 150,
+  "lahir": {
+   "bb": 2.6,
+   "pb": 47.0,
+   "usiaKehamilan": 38
+  },
+  "keluhan": "Hanya mau makan nasi dan kerupuk.",
+  "izinData": true,
+  "kurva": [
+   {
+    "bulan": 25,
+    "tb": 83.0,
+    "z": -1.5
+   },
+   {
+    "bulan": 26,
+    "tb": 83.6,
+    "z": -1.6
+   },
+   {
+    "bulan": 27,
+    "tb": 84.1,
+    "z": -1.7
+   },
+   {
+    "bulan": 28,
+    "tb": 84.6,
+    "z": -1.8
+   },
+   {
+    "bulan": 29,
+    "tb": 85.0,
+    "z": -1.9
+   },
+   {
+    "bulan": 30,
+    "tb": 85.5,
+    "z": -1.9
+   }
+  ],
+  "makan": [
+   0,
+   4,
+   6
+  ],
+  "pesan": [
+   {
+    "dari": "pasien",
+    "teks": "Nayla cuma mau nasi dan kerupuk, lauk dibuang.",
+    "waktu": "2026-12-16T15:10:00+07:00"
+   },
+   {
+    "dari": "dokter",
+    "teks": "Coba lauk dicampur ke nasi dalam bentuk nugget tempe atau telur dadar sayur, porsi kecil tapi sering.",
+    "waktu": "2026-12-16T16:00:00+07:00"
+   },
+   {
+    "dari": "sistem",
+    "teks": "Rujukan ke Poli Gizi Klinik (biasa) dikirim ke admin rumah sakit.",
+    "waktu": "2026-12-16T16:05:00+07:00"
+   }
+  ],
+  "catatan": [
+   {
+    "teks": "Pola makan monoton, keragaman 3 kelompok. Dirujuk ke poli gizi untuk konseling pemberian makan.",
+    "oleh": "dr. Ratna Prameswari",
+    "waktu": "2026-12-16T16:06:00+07:00"
+   }
+  ]
+ },
+ {
+  "id": "k-105",
+  "dokterId": "dok-1",
+  "status": "selesai",
+  "risiko": "hijau",
+  "masuk": "2026-12-15T10:00:00+07:00",
+  "ibu": "Ani Susanti",
+  "kontak": "0812-0000-1105",
+  "anak": "Bima",
+  "jk": "L",
+  "usiaBulan": 11,
+  "desa": "Desa Sidomulyo",
+  "tinggiIbu": 158,
+  "lahir": {
+   "bb": 3.2,
+   "pb": 50.0,
+   "usiaKehamilan": 39
+  },
+  "keluhan": "Jadwal imunisasi campak.",
+  "izinData": true,
+  "kurva": [
+   {
+    "bulan": 6,
+    "tb": 67.0,
+    "z": -0.2
+   },
+   {
+    "bulan": 7,
+    "tb": 68.5,
+    "z": -0.1
+   },
+   {
+    "bulan": 8,
+    "tb": 70.0,
+    "z": 0.0
+   },
+   {
+    "bulan": 9,
+    "tb": 71.2,
+    "z": 0.0
+   },
+   {
+    "bulan": 10,
+    "tb": 72.4,
+    "z": 0.1
+   },
+   {
+    "bulan": 11,
+    "tb": 73.5,
+    "z": 0.1
+   }
+  ],
+  "makan": [
+   0,
+   1,
+   2,
+   3,
+   5
+  ],
+  "pesan": [
+   {
+    "dari": "pasien",
+    "teks": "Imunisasi campak Bima kapan ya dok?",
+    "waktu": "2026-12-15T10:00:00+07:00"
+   },
+   {
+    "dari": "dokter",
+    "teks": "Usia 9 bulan, Bu. Kalau belum, datang ke posyandu bulan ini. Pertumbuhan Bima baik.",
+    "waktu": "2026-12-15T10:20:00+07:00"
+   }
+  ],
+  "catatan": []
+ },
+ {
+  "id": "k-201",
+  "dokterId": "dok-2",
+  "status": "menunggu",
+  "risiko": "kuning",
+  "masuk": "2026-12-18T08:10:00+07:00",
+  "ibu": "Desi Purnamasari",
+  "kontak": "0812-0000-1201",
+  "anak": "Kirana",
+  "jk": "P",
+  "usiaBulan": 5,
+  "desa": "Desa Mekarsari",
+  "tinggiIbu": 151,
+  "lahir": {
+   "bb": 2.7,
+   "pb": 47.5,
+   "usiaKehamilan": 38
+  },
+  "keluhan": "ASI terasa kurang, bayi rewel malam.",
+  "izinData": true,
+  "kurva": [
+   {
+    "bulan": 1,
+    "tb": 53.0,
+    "z": -0.8
+   },
+   {
+    "bulan": 2,
+    "tb": 56.0,
+    "z": -0.9
+   },
+   {
+    "bulan": 3,
+    "tb": 58.5,
+    "z": -1.0
+   },
+   {
+    "bulan": 4,
+    "tb": 60.3,
+    "z": -1.1
+   },
+   {
+    "bulan": 5,
+    "tb": 61.6,
+    "z": -1.2
+   }
+  ],
+  "makan": [],
+  "pesan": [
+   {
+    "dari": "pasien",
+    "teks": "Bu bidan, ASI saya rasanya kurang, Kirana rewel tiap malam. Perlu tambah susu formula?",
+    "waktu": "2026-12-18T08:10:00+07:00"
+   }
+  ],
+  "catatan": []
+ },
+ {
+  "id": "k-202",
+  "dokterId": "dok-2",
+  "status": "dibalas",
+  "risiko": "hijau",
+  "masuk": "2026-12-17T13:00:00+07:00",
+  "ibu": "Ratih Kusuma",
+  "kontak": "0812-0000-1202",
+  "anak": "Fajar",
+  "jk": "L",
+  "usiaBulan": 9,
+  "desa": "Desa Sumberagung",
+  "tinggiIbu": 156,
+  "lahir": {
+   "bb": 3.1,
+   "pb": 49.5,
+   "usiaKehamilan": 40
+  },
+  "keluhan": "Mulai makan finger food.",
+  "izinData": true,
+  "kurva": [
+   {
+    "bulan": 4,
+    "tb": 63.0,
+    "z": -0.3
+   },
+   {
+    "bulan": 5,
+    "tb": 65.0,
+    "z": -0.2
+   },
+   {
+    "bulan": 6,
+    "tb": 66.8,
+    "z": -0.2
+   },
+   {
+    "bulan": 7,
+    "tb": 68.2,
+    "z": -0.1
+   },
+   {
+    "bulan": 8,
+    "tb": 69.5,
+    "z": -0.1
+   },
+   {
+    "bulan": 9,
+    "tb": 70.6,
+    "z": -0.1
+   }
+  ],
+  "makan": [
+   0,
+   2,
+   3,
+   4,
+   5
+  ],
+  "pesan": [
+   {
+    "dari": "pasien",
+    "teks": "Fajar boleh pegang makanan sendiri?",
+    "waktu": "2026-12-17T13:00:00+07:00"
+   },
+   {
+    "dari": "dokter",
+    "teks": "Boleh, Bu. Potong lunak sebesar jari dan selalu didampingi.",
+    "waktu": "2026-12-17T13:30:00+07:00"
+   }
+  ],
+  "catatan": []
+ }
+]

@@ -1,0 +1,63 @@
+/* Arah desain: kaca buram di atas latar gradasi pastel (lilac, teal, persik).
+   Satu tema terang yang sengaja dipertahankan; warna status terpisah dari aksen. */
+:root {
+  color-scheme: light;
+  --bg: #e9ecf3;
+  --glass: rgba(255, 255, 255, 0.52);
+  --glass-strong: rgba(255, 255, 255, 0.78);
+  --glass-line: rgba(255, 255, 255, 0.85);
+  --ink: #1d2233;
+  --muted: #646b80;
+  --line: rgba(60, 70, 110, 0.12);
+  --accent: #2f7f8f;
+  --accent-soft: rgba(47, 127, 143, 0.12);
+  --merah: #c8443a;
+  --kuning: #c98a12;
+  --hijau: #2e8d5c;
+  --biru: #3a63c4;
+  --font: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --r-lg: 24px;
+  --r-md: 16px;
+  --r-sm: 10px;
+  --shadow: 0 12px 36px rgba(55, 65, 110, 0.1);
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--bg);
+  background-image:
+    radial-gradient(48vw 40vw at 8% 92%, rgba(255, 214, 196, 0.85), transparent 70%),
+    radial-gradient(50vw 44vw at 92% 88%, rgba(196, 178, 232, 0.9), transparent 70%),
+    radial-gradient(46vw 40vw at 70% 8%, rgba(186, 226, 222, 0.8), transparent 70%),
+    radial-gradient(40vw 36vw at 12% 6%, rgba(214, 222, 240, 0.9), transparent 70%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { margin: 0; line-height: 1.2; text-wrap: balance; font-weight: 700; letter-spacing: -0.01em; }
+h1 { font-size: 30px; }
+h2 { font-size: 18px; }
+h3 { font-size: 15px; }
+p { margin: 0; }
+a { color: var(--accent); }
+button, input, textarea, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+.muted { color: var(--muted); }
+.small { font-size: 12.5px; }
+.num { font-variant-numeric: tabular-nums; }
+.eyebrow { font-size: 12.5px; color: var(--muted); font-weight: 500; }

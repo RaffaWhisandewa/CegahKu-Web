@@ -1,0 +1,32 @@
+[
+ {
+  "id": "r-301",
+  "konsulId": "k-104",
+  "dokterId": "dok-1",
+  "dari": "dr. Ratna Prameswari",
+  "ibu": "Fitri Handayani",
+  "anak": "Nayla",
+  "usiaBulan": 30,
+  "kontak": "0812-0000-1104",
+  "poli": "Poli Gizi Klinik",
+  "urgensi": "Biasa",
+  "alasan": "Pola makan monoton, keragaman 3 kelompok; perlu konseling pemberian makan.",
+  "waktu": "2026-12-16T16:05:00+07:00",
+  "status": "Pendaftaran siap"
+ },
+ {
+  "id": "r-302",
+  "konsulId": "k-202",
+  "dokterId": "dok-2",
+  "dari": "Bidan Sri Lestari",
+  "ibu": "Sulastri",
+  "anak": "Gilang",
+  "usiaBulan": 18,
+  "kontak": "0812-0000-1203",
+  "poli": "Poli Anak",
+  "urgensi": "Segera",
+  "alasan": "Tinggi di bawah −2 SD dan demam berulang; perlu pemeriksaan langsung.",
+  "waktu": "2026-12-18T07:55:00+07:00",
+  "status": "Menunggu"
+ }
+]
