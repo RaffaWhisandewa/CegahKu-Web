@@ -1,9 +1,7 @@
 [
  {
   "id": "k-101",
-  "dokterId": "dok-1",
-  "status": "menunggu",
-  "risiko": "merah",
+  "status": "tinjau",
   "masuk": "2026-12-18T07:48:00+07:00",
   "ibu": "Siti Rahmawati",
   "kontak": "0812-0000-1101",
@@ -43,12 +41,12 @@
    {
     "bulan": 13,
     "tb": 70.5,
-    "z": -2.3
+    "z": -2.4
    },
    {
     "bulan": 14,
     "tb": 70.9,
-    "z": -2.4
+    "z": -2.6
    }
   ],
   "makan": [
@@ -62,13 +60,28 @@
     "waktu": "2026-12-18T07:48:00+07:00"
    }
   ],
-  "catatan": []
+  "catatan": [],
+  "nakesId": "dok-1",
+  "bbz": -1.8,
+  "ibuData": {
+   "fase": "menyusui",
+   "lila": 22.8,
+   "hb": 10.6,
+   "ttdRutin": false,
+   "jarakHamilBln": 30,
+   "usia": 27
+  },
+  "jawaban": {
+   "G3": 0.8,
+   "G2": 0.6,
+   "G4": 1.0,
+   "G5": 0.6
+  },
+  "rekomendasi": null
  },
  {
   "id": "k-102",
-  "dokterId": "dok-1",
-  "status": "menunggu",
-  "risiko": "kuning",
+  "status": "tinjau",
   "masuk": "2026-12-18T08:05:00+07:00",
   "ibu": "Rina Oktaviani",
   "kontak": "0812-0000-1102",
@@ -123,13 +136,27 @@
     "waktu": "2026-12-18T08:05:00+07:00"
    }
   ],
-  "catatan": []
+  "catatan": [],
+  "nakesId": "dok-1",
+  "bbz": -0.9,
+  "ibuData": {
+   "fase": "menyusui",
+   "lila": 25.0,
+   "hb": 11.8,
+   "ttdRutin": true,
+   "jarakHamilBln": 36,
+   "usia": 28
+  },
+  "jawaban": {
+   "G1": 0.6,
+   "G2": 0.6,
+   "G4": 1.0
+  },
+  "rekomendasi": null
  },
  {
   "id": "k-103",
-  "dokterId": "dok-1",
   "status": "dibalas",
-  "risiko": "merah",
   "masuk": "2026-12-17T19:20:00+07:00",
   "ibu": "Wahyuni Saputri",
   "kontak": "0812-0000-1103",
@@ -189,7 +216,7 @@
     "waktu": "2026-12-17T19:20:00+07:00"
    },
    {
-    "dari": "dokter",
+    "dari": "nakes",
     "teks": "Bu, beri oralit sedikit-sedikit tiap habis BAB dan tetap beri makan. Kalau lemas atau tidak mau minum, segera ke puskesmas.",
     "waktu": "2026-12-17T19:45:00+07:00"
    },
@@ -205,13 +232,34 @@
     "oleh": "dr. Ratna Prameswari",
     "waktu": "2026-12-17T19:50:00+07:00"
    }
-  ]
+  ],
+  "nakesId": "dok-1",
+  "bbz": -2.3,
+  "ibuData": {
+   "fase": "nifas",
+   "tglPersalinan": "2026-12-01",
+   "lila": 23.0,
+   "hb": 10.8,
+   "ttdRutin": false,
+   "jarakHamilBln": 14,
+   "usia": 24
+  },
+  "jawaban": {
+   "P1": 1.0,
+   "G2": 0.8,
+   "G3": 0.8,
+   "G4": 1.0,
+   "L1": 0.6
+  },
+  "rekomendasi": {
+   "teks": "Ibu Wahyuni, berikut saran gizi untuk Dimas:\n- Beri protein hewani (telur, ikan, hati ayam, daging) setiap hari.\n- Jaga kebersihan air dan jamban, dan cuci tangan dengan sabun.\n- Untuk ibu: masa nifas butuh makan lebih sering dengan protein dan zat besi.\n- Sebaiknya Dimas diperiksa langsung di puskesmas.",
+   "oleh": "dr. Ratna Prameswari",
+   "waktu": "2026-12-17T19:40:00+07:00"
+  }
  },
  {
   "id": "k-104",
-  "dokterId": "dok-1",
   "status": "dibalas",
-  "risiko": "kuning",
   "masuk": "2026-12-16T15:10:00+07:00",
   "ibu": "Fitri Handayani",
   "kontak": "0812-0000-1104",
@@ -222,7 +270,7 @@
   "tinggiIbu": 150,
   "lahir": {
    "bb": 2.6,
-   "pb": 47.0,
+   "pb": 48.0,
    "usiaKehamilan": 38
   },
   "keluhan": "Hanya mau makan nasi dan kerupuk.",
@@ -255,7 +303,7 @@
    },
    {
     "bulan": 30,
-    "tb": 85.5,
+    "tb": 85.9,
     "z": -1.9
    }
   ],
@@ -271,7 +319,7 @@
     "waktu": "2026-12-16T15:10:00+07:00"
    },
    {
-    "dari": "dokter",
+    "dari": "nakes",
     "teks": "Coba lauk dicampur ke nasi dalam bentuk nugget tempe atau telur dadar sayur, porsi kecil tapi sering.",
     "waktu": "2026-12-16T16:00:00+07:00"
    },
@@ -287,13 +335,31 @@
     "oleh": "dr. Ratna Prameswari",
     "waktu": "2026-12-16T16:06:00+07:00"
    }
-  ]
+  ],
+  "nakesId": "dok-1",
+  "bbz": -1.2,
+  "ibuData": {
+   "fase": "menyusui",
+   "lila": 24.0,
+   "hb": 11.5,
+   "ttdRutin": true,
+   "jarakHamilBln": 40,
+   "usia": 31
+  },
+  "jawaban": {
+   "G2": 0.4,
+   "G4": 1.0,
+   "G5": 0.4
+  },
+  "rekomendasi": {
+   "teks": "Ibu Fitri, berikut saran gizi untuk Nayla:\n- Tambah lauk protein dan sayur di piring Nayla, dan tawarkan makanan baru sedikit demi sedikit.\n- Atur makan 3 kali utama dan 2 kali selingan.",
+   "oleh": "dr. Ratna Prameswari",
+   "waktu": "2026-12-16T15:30:00+07:00"
+  }
  },
  {
   "id": "k-105",
-  "dokterId": "dok-1",
   "status": "selesai",
-  "risiko": "hijau",
   "masuk": "2026-12-15T10:00:00+07:00",
   "ibu": "Ani Susanti",
   "kontak": "0812-0000-1105",
@@ -355,18 +421,32 @@
     "waktu": "2026-12-15T10:00:00+07:00"
    },
    {
-    "dari": "dokter",
+    "dari": "nakes",
     "teks": "Usia 9 bulan, Bu. Kalau belum, datang ke posyandu bulan ini. Pertumbuhan Bima baik.",
     "waktu": "2026-12-15T10:20:00+07:00"
    }
   ],
-  "catatan": []
+  "catatan": [],
+  "nakesId": "dok-1",
+  "bbz": 0.2,
+  "ibuData": {
+   "fase": "menyusui",
+   "lila": 27.0,
+   "hb": 12.4,
+   "ttdRutin": true,
+   "jarakHamilBln": 48,
+   "usia": 30
+  },
+  "jawaban": {},
+  "rekomendasi": {
+   "teks": "Ibu Ani, pertumbuhan Bima sesuai. Lanjutkan makan beragam dan ukur tiap bulan.",
+   "oleh": "dr. Ratna Prameswari",
+   "waktu": "2026-12-15T10:00:00+07:00"
+  }
  },
  {
   "id": "k-201",
-  "dokterId": "dok-2",
-  "status": "menunggu",
-  "risiko": "kuning",
+  "status": "tinjau",
   "masuk": "2026-12-18T08:10:00+07:00",
   "ibu": "Desi Purnamasari",
   "kontak": "0812-0000-1201",
@@ -417,13 +497,25 @@
     "waktu": "2026-12-18T08:10:00+07:00"
    }
   ],
-  "catatan": []
+  "catatan": [],
+  "nakesId": "dok-2",
+  "bbz": -0.8,
+  "ibuData": {
+   "fase": "menyusui",
+   "lila": 24.5,
+   "hb": 11.2,
+   "ttdRutin": true,
+   "jarakHamilBln": 30,
+   "usia": 26
+  },
+  "jawaban": {
+   "G1": 0.4
+  },
+  "rekomendasi": null
  },
  {
   "id": "k-202",
-  "dokterId": "dok-2",
   "status": "dibalas",
-  "risiko": "hijau",
   "masuk": "2026-12-17T13:00:00+07:00",
   "ibu": "Ratih Kusuma",
   "kontak": "0812-0000-1202",
@@ -485,11 +577,27 @@
     "waktu": "2026-12-17T13:00:00+07:00"
    },
    {
-    "dari": "dokter",
+    "dari": "nakes",
     "teks": "Boleh, Bu. Potong lunak sebesar jari dan selalu didampingi.",
     "waktu": "2026-12-17T13:30:00+07:00"
    }
   ],
-  "catatan": []
+  "catatan": [],
+  "nakesId": "dok-2",
+  "bbz": -0.2,
+  "ibuData": {
+   "fase": "menyusui",
+   "lila": 26.0,
+   "hb": 12.0,
+   "ttdRutin": true,
+   "jarakHamilBln": 36,
+   "usia": 29
+  },
+  "jawaban": {},
+  "rekomendasi": {
+   "teks": "Ibu Ratih, pertumbuhan Fajar sesuai. Lanjutkan makan beragam dan ukur tiap bulan.",
+   "oleh": "Bidan Sri Lestari",
+   "waktu": "2026-12-17T09:00:00+07:00"
+  }
  }
 ]

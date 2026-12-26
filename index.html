@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CegahKu Klinik</title>
-<meta name="claude:search" content="Ruang kerja web CegahKu untuk tenaga kesehatan dan admin rumah sakit, dengan satu halaman masuk yang membuka dasbor sesuai peran. Dokter membalas konsultasi, melihat kurva pertumbuhan anak, dan membuat rujukan; admin memantau SOS, mengubah status penjemputan ambulans, dan menerima rujukan. Tampilan kaca buram berwarna pastel, mirip dasbor rumah sakit atau telemedicine. Semua data adalah contoh fiktif.">
+<meta name="claude:search" content="Ruang kerja web CegahKu untuk tenaga kesehatan dan admin rumah sakit, dengan satu halaman masuk yang membuka dasbor sesuai peran. Tenaga kesehatan meninjau hasil SPK (forward chaining dan certainty factor), mengirim rekomendasi, baru kemudian membalas chat dan membuat rujukan; yang diberi izin juga mengelola aturan SPK. Admin rumah sakit mengelola akun tenaga kesehatan, memantau SOS dan rujukan masuk. Tampilan kaca buram berwarna pastel. Semua data adalah contoh fiktif.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/layout.css">
 <link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/spk.css">
 </head>
 <body>
 
@@ -22,13 +23,13 @@
       <h1>Ruang kerja tenaga kesehatan dan registrasi rumah sakit</h1>
       <p class="muted">Satu pintu masuk. Tampilan mengikuti peran akun Anda.</p>
       <ul class="role-list">
-        <li><b>Dokter, bidan, pakar</b><span>Konsultasi masuk, kurva pertumbuhan anak, chat, dan rujukan.</span></li>
-        <li><b>Admin rumah sakit</b><span>SOS aktif, status penjemputan ambulans, dan rujukan masuk.</span></li>
+        <li><b>Tenaga kesehatan</b><span>Dokter, bidan, dan ahli gizi: hasil SPK, rekomendasi, chat, rujukan, dan aturan SPK bagi yang berizin.</span></li>
+        <li><b>Admin rumah sakit</b><span>Akun tenaga kesehatan, SOS aktif dan penjemputan, serta rujukan masuk.</span></li>
       </ul>
     </div>
     <form class="login-form" data-form="login" novalidate>
       <div class="seg" role="tablist" aria-label="Masuk sebagai">
-        <button type="button" class="seg-btn is-on" data-login-role="dokter" role="tab" aria-selected="true">Dokter / Bidan</button>
+        <button type="button" class="seg-btn is-on" data-login-role="nakes" role="tab" aria-selected="true">Tenaga kesehatan</button>
         <button type="button" class="seg-btn" data-login-role="admin" role="tab" aria-selected="false">Admin rumah sakit</button>
       </div>
       <label class="field"><span>Email</span>
@@ -44,6 +45,7 @@
         <div class="demo-list">
           <button type="button" class="chip" data-demo="dokter@cegahku.id">dokter@cegahku.id</button>
           <button type="button" class="chip" data-demo="bidan@cegahku.id">bidan@cegahku.id</button>
+          <button type="button" class="chip" data-demo="gizi@cegahku.id">gizi@cegahku.id</button>
           <button type="button" class="chip" data-demo="admin@cegahku.id">admin@cegahku.id</button>
         </div>
       </div>
@@ -69,8 +71,9 @@
 
 <script src="js/store.js"></script>
 <script src="js/auth.js"></script>
+<script src="js/spk.js"></script>
 <script src="js/ui.js"></script>
-<script src="js/views/dokter.js"></script>
+<script src="js/views/nakes.js"></script>
 <script src="js/views/admin.js"></script>
 <script src="js/main.js"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

@@ -1,21 +1,26 @@
 /* main.js: memulai aplikasi, menampilkan halaman masuk atau dasbor sesuai role,
    dan meneruskan klik serta isian form ke tampilan role yang aktif. */
 const Views = window.Views;
-const App = { user: null, sel: {}, filter: 'semua', query: '', loginRole: 'dokter' };
+const App = { user: null, sel: {}, filter: 'semua', query: '', loginRole: 'nakes' };
 const $ = (s, r = document) => r.querySelector(s);
 
 function currentRoute() {
-  const v = Views[App.user.role];
+  const menu = Views[App.user.role].menu();
   const h = location.hash.slice(1);
-  return v.menu.some(m => m.id === h) ? h : v.menu[0].id;
+  return menu.some(m => m.id === h) ? h : menu[0].id;
 }
 
 function render() {
   if (!App.user) return;
+  // Izin atau status akun bisa diubah admin kapan saja: ambil data akun terbaru di setiap gambar ulang.
+  const fresh = Auth.current();
+  if (!fresh) { showLogin(); return; }
+  App.user = fresh;
   const v = Views[App.user.role];
+  const menu = v.menu();
   const r = currentRoute();
   $('#role-tag').textContent = v.label;
-  $('#nav').innerHTML = v.menu.map(m => {
+  $('#nav').innerHTML = menu.map(m => {
     const n = m.badge ? m.badge() : 0;
     return `<a href="#${m.id}" class="nav-item ${m.id === r ? 'active' : ''}" ${m.id === r ? 'aria-current="page"' : ''}>${UI.icon(m.icon)}<span>${m.label}</span>${n ? `<b class="badge">${n}</b>` : ''}</a>`;
   }).join('');
@@ -26,7 +31,7 @@ function render() {
   $('#main').innerHTML = v.render(r);
   $('#side').innerHTML = v.side(r);
   if (v.after) v.after(r);
-  document.title = `${v.menu.find(m => m.id === r).label} · CegahKu ${v.label}`;
+  document.title = `${menu.find(m => m.id === r).label} · CegahKu ${v.label}`;
 }
 
 function showLogin() {
@@ -58,7 +63,7 @@ document.addEventListener('click', e => {
   if (demo) {
     $('#login-email').value = demo.dataset.demo;
     $('#login-password').value = 'demo123';
-    setLoginRole(demo.dataset.demo.startsWith('admin') ? 'admin' : 'dokter');
+    setLoginRole(demo.dataset.demo.startsWith('admin') ? 'admin' : 'nakes');
   }
 });
 
@@ -93,11 +98,12 @@ document.addEventListener('submit', e => {
 
 document.addEventListener('input', e => {
   if (e.target.id === 'cari-pasien' && App.user && Views[App.user.role].search) Views[App.user.role].search(e.target.value);
+  if (e.target.id === 'rek-teks' && App.user && Views[App.user.role].draft) Views[App.user.role].draft(e.target.value);
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') UI.closeModal(); });
 window.addEventListener('hashchange', render);
 
-// Perubahan dari tab lain (dokter merujuk, admin langsung melihat) di browser yang sama.
+// Perubahan dari tab lain (nakes merujuk atau admin mengubah izin akun) di browser yang sama.
 window.addEventListener('storage', e => { if (e.key === Store.KEY) { Store.pull(); render(); } });
 
 (async function boot() {

@@ -1,4 +1,4 @@
-/* ui.js: komponen tampilan yang dipakai kedua role:
+/* ui.js: komponen tampilan yang dipakai kedua role (tenaga kesehatan dan admin RS):
    ikon, format waktu, label status, kurva pertumbuhan, peta ilustrasi, modal, toast. */
 const UI = (() => {
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -20,7 +20,14 @@ const UI = (() => {
     ambulance: '<path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/><path d="M8.5 9.5v4M6.5 11.5h4"/>',
     logout: '<path d="M15 4h4v16h-4"/><path d="M10 8l-4 4 4 4"/><path d="M6 12h11"/>',
     check: '<path d="m5 12 5 5 9-10"/>',
-    refresh: '<path d="M20 12a8 8 0 1 1-2.3-5.7L20 8"/><path d="M20 3v5h-5"/>'
+    refresh: '<path d="M20 12a8 8 0 1 1-2.3-5.7L20 8"/><path d="M20 3v5h-5"/>',
+    plus: '<path d="M12 5v14"/><path d="M5 12h14"/>',
+    edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
+    trash: '<path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/>',
+    rules: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h6"/>',
+    users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.5a5 5 0 0 1 4.5 5"/>',
+    lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    clipboard: '<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M9 12h6M9 16h4"/>'
   };
   const icon = name => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[name] || ''}</svg>`;
 
@@ -44,10 +51,12 @@ const UI = (() => {
   }
   const inisial = nama => nama.replace(/^(dr\.|Bidan)\s*/i, '').split(' ').slice(0, 2).map(w => w[0]).join('').toUpperCase();
 
-  // ---------- label status ----------
-  const RISIKO = { merah: ['p-merah', 'Perlu perhatian'], kuning: ['p-kuning', 'Perlu dipantau'], hijau: ['p-hijau', 'Sesuai umur'] };
+  // ---------- angka dan label status ----------
+  const cf = n => (Math.round(n * 100) / 100).toFixed(2).replace('.', ',');
+  // Kategori risiko hasil SPK (hanya tampil di website tenaga kesehatan, tidak untuk orang tua).
+  const RISIKO = { merah: ['p-merah', 'Risiko tinggi'], kuning: ['p-kuning', 'Risiko sedang'], hijau: ['p-hijau', 'Risiko rendah'] };
   const risiko = r => `<span class="pill ${RISIKO[r][0]}">${RISIKO[r][1]}</span>`;
-  const KONSUL = { menunggu: ['p-kuning', 'Menunggu balasan'], dibalas: ['p-biru', 'Sudah dibalas'], selesai: ['p-abu', 'Selesai'] };
+  const KONSUL = { tinjau: ['p-merah', 'Perlu ditinjau'], menunggu: ['p-kuning', 'Menunggu balasan'], dibalas: ['p-biru', 'Sudah dibalas'], selesai: ['p-abu', 'Selesai'] };
   const konsulStatus = s => `<span class="pill ${KONSUL[s][0]}">${KONSUL[s][1]}</span>`;
   const SOS = { 'Baru': 'p-merah', 'Diterima': 'p-kuning', 'Ambulans berangkat': 'p-biru', 'Pasien dijemput': 'p-hijau', 'Selesai': 'p-abu' };
   const sosStatus = s => `<span class="pill ${SOS[s]}">${esc(s)}</span>`;
@@ -104,6 +113,13 @@ const UI = (() => {
     if (first) first.focus();
   }
   const closeModal = () => { document.getElementById('modal-root').innerHTML = ''; };
+  // Dialog konfirmasi untuk tindakan yang tidak bisa dibatalkan (hapus akun, variabel, aturan).
+  function confirmBox(judul, isi, aksi, data = {}, label = 'Hapus') {
+    const attrs = Object.entries(data).map(([k, v]) => `data-${k}="${esc(v)}"`).join(' ');
+    modal(`<div style="display:grid;gap:14px"><div><h2>${esc(judul)}</h2><p class="muted small">${esc(isi)}</p></div>
+      <div class="modal-actions"><button type="button" class="btn btn-ghost" data-act="tutup-modal">Batal</button>
+      <button type="button" class="btn btn-danger" data-act="${aksi}" ${attrs}>${esc(label)}</button></div></div>`);
+  }
   let toastTimer;
   function toast(msg) {
     const t = document.getElementById('toast');
@@ -124,5 +140,5 @@ const UI = (() => {
     } catch (e) { /* suara tidak tersedia */ }
   }
 
-  return { esc, icon, jam, tgl, tglJam, ago, menit, hariIni, salam, inisial, risiko, konsulStatus, sosStatus, rujStatus, growthChart, map, modal, closeModal, toast, beep };
+  return { esc, cf, confirmBox, icon, jam, tgl, tglJam, ago, menit, hariIni, salam, inisial, risiko, konsulStatus, sosStatus, rujStatus, growthChart, map, modal, closeModal, toast, beep };
 })();

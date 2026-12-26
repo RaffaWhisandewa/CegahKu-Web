@@ -1,8 +1,9 @@
 /* views/admin.js: tampilan untuk Admin Rumah Sakit (bagian registrasi).
-   A1 daftar, detail, dan status SOS aktif
-   A2 rujukan masuk dari tenaga kesehatan
-   A3 riwayat SOS selesai
-   Admin tidak melihat kurva atau riwayat gizi pasien. */
+   A1 kelola akun tenaga kesehatan (buat, ubah, nonaktifkan, hapus) dan izin "kelola aturan" SPK
+   A2 memantau SOS aktif dan memperbarui status penjemputan
+   A3 memantau rujukan masuk dari tenaga kesehatan (hanya dipantau, tidak ditindaklanjuti di sini)
+   A4 riwayat SOS selesai
+   Admin tidak melihat kurva, hasil SPK, atau riwayat gizi pasien. */
 window.Views = window.Views || {};
 (function () {
   const db = () => Store.db;
@@ -10,7 +11,10 @@ window.Views = window.Views || {};
   const ALUR = ['Baru', 'Diterima', 'Ambulans berangkat', 'Pasien dijemput', 'Selesai'];
   const TOMBOL = { 'Diterima': 'Terima', 'Ambulans berangkat': 'Ambulans berangkat', 'Pasien dijemput': 'Pasien dijemput', 'Selesai': 'Selesai' };
   const RUJ_ALUR = ['Menunggu', 'Pendaftaran siap', 'Pasien tiba'];
-  const RUJ_TOMBOL = { 'Pendaftaran siap': 'Pendaftaran siap', 'Pasien tiba': 'Pasien sudah tiba' };
+  const AKUN_ROLE = 'nakes';
+  const JABATAN = ['Dokter spesialis anak', 'Dokter umum', 'Bidan', 'Ahli gizi'];
+  const nakesAkun = () => db().akun.filter(a => a.role === AKUN_ROLE && a.rsId === App.user.rsId);
+  const beban = id => db().konsultasi.filter(k => k.nakesId === id).length + db().rujukan.filter(r => r.nakesId === id).length;
 
   const aktif = () => db().sos.filter(s => s.status !== 'Selesai')
     .sort((a, b) => (a.status !== 'Baru') - (b.status !== 'Baru') || b.waktu.localeCompare(a.waktu));
@@ -95,27 +99,58 @@ window.Views = window.Views || {};
       </div>`;
   }
 
-  // ---------------- Rujukan masuk (A2) ----------------
+
+  // ---------------- Kelola akun tenaga kesehatan (A1) ----------------
+  function akun() {
+    const list = nakesAkun();
+    return `
+      <header class="page-head"><div><p class="eyebrow">${esc(App.user.jabatan)}</p><h1>Akun tenaga kesehatan</h1></div>
+        <button class="btn btn-primary" data-act="akun-baru">${UI.icon('plus')} Tambah akun</button></header>
+      <section class="card glass"><div class="table-wrap"><table>
+        <thead><tr><th>Nama</th><th>Email</th><th>Jabatan</th><th>Status</th><th>Kelola aturan SPK</th><th></th></tr></thead>
+        <tbody>${list.map(a => `<tr class="${a.aktif === false ? 'off' : ''}">
+          <td><b>${esc(a.nama)}</b><span class="sub">${beban(a.id)} konsultasi dan rujukan</span></td>
+          <td>${esc(a.email)}</td><td>${esc(a.jabatan)}</td>
+          <td><button class="chip ${a.aktif === false ? '' : 'is-on'}" data-act="akun-aktif" data-id="${esc(a.id)}" title="Klik untuk mengubah status">${a.aktif === false ? 'Nonaktif' : 'Aktif'}</button></td>
+          <td><button class="toggle mini" data-act="akun-izin" data-id="${esc(a.id)}" aria-pressed="${!!a.kelolaAturan}" aria-label="Izin kelola aturan ${esc(a.nama)}"><span class="switch"></span></button></td>
+          <td class="aksi"><button class="btn btn-sm btn-ghost" data-act="akun-ubah" data-id="${esc(a.id)}" title="Ubah akun" aria-label="Ubah ${esc(a.nama)}">${UI.icon('edit')}</button>
+            <button class="btn btn-sm btn-ghost" data-act="akun-hapus" data-id="${esc(a.id)}" title="Hapus akun" aria-label="Hapus ${esc(a.nama)}">${UI.icon('trash')}</button></td></tr>`).join('') || '<tr><td colspan="6"><p class="empty">Belum ada akun tenaga kesehatan.</p></td></tr>'}
+        </tbody></table></div>
+        <p class="muted small">Pakar sudah termasuk tenaga kesehatan. Akun dengan izin kelola aturan bisa mengubah variabel, aturan, dan nilai CF SPK. Akun yang dinonaktifkan tidak bisa masuk. Akun yang masih memegang konsultasi sebaiknya dinonaktifkan, bukan dihapus.</p></section>`;
+  }
+
+  function modalAkun(id) {
+    const a = id ? nakesAkun().find(x => x.id === id) : null;
+    UI.modal(`<form data-form="akun" class="chat-form" style="gap:12px" data-id="${esc(id || '')}">
+      <div><h2>${a ? 'Ubah akun' : 'Tambah akun tenaga kesehatan'}</h2>
+        <p class="muted small">${a ? 'Kosongkan kata sandi bila tidak diubah.' : 'Tenaga kesehatan masuk lewat website dengan email dan kata sandi ini.'}</p></div>
+      <label class="field"><span>Nama lengkap dan gelar</span><input name="nama" value="${esc(a ? a.nama : '')}" required placeholder="dr. Nama Lengkap"></label>
+      <label class="field"><span>Email</span><input name="email" type="email" value="${esc(a ? a.email : '')}" required placeholder="nama@cegahku.id"></label>
+      <label class="field"><span>Jabatan</span><select name="jabatan">${JABATAN.map(j => `<option ${a && a.jabatan === j ? 'selected' : ''}>${j}</option>`).join('')}</select></label>
+      <label class="field"><span>Kata sandi ${a ? '(baru)' : ''}</span><input name="password" type="password" autocomplete="new-password" ${a ? '' : 'required'} minlength="6" placeholder="${a ? 'Biarkan kosong' : 'Minimal 6 karakter'}"></label>
+      <label class="cek"><input type="checkbox" name="izin" ${a && a.kelolaAturan ? 'checked' : ''}><span>Boleh kelola aturan SPK</span></label>
+      <div class="modal-actions"><button type="button" class="btn btn-ghost" data-act="tutup-modal">Batal</button><button type="submit" class="btn btn-primary">Simpan</button></div>
+    </form>`);
+  }
+
+  // ---------------- Rujukan masuk (A3) ----------------
   function rujukan() {
     const list = rujMasuk();
     return `
-      <header class="page-head"><div><p class="eyebrow">Dari dokter, bidan, dan pakar kesehatan</p><h1>Rujukan masuk</h1></div></header>
+      <header class="page-head"><div><p class="eyebrow">Dari tenaga kesehatan · dipantau saja</p><h1>Rujukan masuk</h1></div></header>
       <section class="card glass"><div class="table-wrap"><table>
-        <thead><tr><th>Masuk</th><th>Pasien</th><th>Tujuan</th><th>Perujuk dan alasan</th><th>Status</th><th></th></tr></thead>
-        <tbody>${list.map(r => {
-          const next = RUJ_ALUR[RUJ_ALUR.indexOf(r.status) + 1];
-          return `<tr>
+        <thead><tr><th>Masuk</th><th>Pasien</th><th>Tujuan</th><th>Perujuk dan alasan</th><th>Status</th></tr></thead>
+        <tbody>${list.map(r => `<tr>
             <td class="num">${UI.tglJam(r.waktu)}</td>
             <td><b>${esc(r.anak)}</b>, ${r.usiaBulan} bln<span class="sub">Ibu ${esc(r.ibu)} · ${esc(r.kontak)}</span></td>
             <td>${esc(r.poli)}<span class="sub" style="${r.urgensi === 'Segera' ? 'color:var(--merah);font-weight:600' : ''}">${esc(r.urgensi)}</span></td>
             <td>${esc(r.dari)}<span class="sub">${esc(r.alasan)}</span></td>
-            <td>${UI.rujStatus(r.status)}</td>
-            <td>${next ? `<button class="btn btn-sm" data-act="ruj-maju" data-id="${r.id}">${RUJ_TOMBOL[next]}</button>` : ''}</td></tr>`;
-        }).join('') || '<tr><td colspan="6"><p class="empty">Belum ada rujukan.</p></td></tr>'}
-        </tbody></table></div></section>`;
+            <td>${UI.rujStatus(r.status)}</td></tr>`).join('') || '<tr><td colspan="5"><p class="empty">Belum ada rujukan.</p></td></tr>'}
+        </tbody></table></div>
+        <p class="muted small">Admin hanya memantau. Pendaftaran pasien rujukan ditindaklanjuti petugas poli di sistem rumah sakit.</p></section>`;
   }
 
-  // ---------------- Riwayat SOS (A3) ----------------
+  // ---------------- Riwayat SOS (A4) ----------------
   function riwayat() {
     const list = selesai();
     return `
@@ -140,11 +175,11 @@ window.Views = window.Views || {};
   function panelRujukan() {
     const list = rujMasuk().filter(r => r.status === 'Menunggu');
     return `<section class="card glass">
-      <div class="card-head"><h3>Rujukan masuk</h3>${list.length ? `<span class="badge">${list.length}</span>` : ''}</div>
+      <div class="card-head"><h3>Rujukan menunggu</h3>${list.length ? `<span class="badge">${list.length}</span>` : ''}</div>
       <div class="rows">${list.slice(0, 4).map(r => `
         <div class="row" style="cursor:default"><span class="stripe s-${r.urgensi === 'Segera' ? 'merah' : 'kuning'}"></span>
           <span class="row-main"><span class="row-title">${esc(r.anak)} → ${esc(r.poli)}</span><span class="row-sub">${esc(r.dari)} · ${UI.ago(r.waktu)}</span></span>
-          <button class="btn btn-sm" data-act="ruj-maju" data-id="${r.id}">Siapkan</button></div>`).join('') || '<p class="empty">Tidak ada rujukan menunggu.</p>'}</div>
+          <span class="row-meta">${esc(r.urgensi)}</span></div>`).join('') || '<p class="empty">Tidak ada rujukan menunggu.</p>'}</div>
       <a class="small" href="#rujukan">Lihat semua rujukan</a></section>`;
   }
   function panelRingkas() {
@@ -159,6 +194,7 @@ window.Views = window.Views || {};
       <div class="card-head"><h3>Uji coba</h3><span class="demo-tag">Demo</span></div>
       <p class="muted small">Kirim SOS contoh seolah dari aplikasi pasien, untuk melihat peringatan dan alur status.</p>
       <button class="btn" data-act="simulasi">${UI.icon('alert')} Simulasikan SOS masuk</button>
+      <button class="btn btn-ghost btn-sm" data-act="ruj-simulasi">${UI.icon('inbox')} Simulasikan status rujukan maju</button>
       <button class="btn btn-ghost btn-sm" data-act="reset">${UI.icon('refresh')} Kembalikan data contoh</button></section>`;
   }
 
@@ -184,11 +220,33 @@ window.Views = window.Views || {};
         else UI.toast(`Status "${next}" terkirim ke pasien.`);
         return;
       }
-      case 'ruj-maju': {
-        const r = db().rujukan.find(x => x.id === d.id); if (!r) return false;
-        const next = RUJ_ALUR[RUJ_ALUR.indexOf(r.status) + 1]; if (!next) return false;
-        r.status = next; UI.toast(`Rujukan ${r.anak}: ${next.toLowerCase()}.`);
+      case 'ruj-simulasi': {
+        // Demo: di sistem asli status rujukan datang dari sistem RS. Admin hanya memantau.
+        const r = rujMasuk().find(x => RUJ_ALUR.indexOf(x.status) < RUJ_ALUR.length - 1);
+        if (!r) { UI.toast('Semua rujukan sudah tiba.'); return false; }
+        r.status = RUJ_ALUR[RUJ_ALUR.indexOf(r.status) + 1]; UI.toast(`Rujukan ${r.anak}: ${r.status.toLowerCase()}.`);
         return;
+      }
+      case 'akun-baru': modalAkun(); return false;
+      case 'akun-ubah': modalAkun(d.id); return false;
+      case 'akun-aktif': {
+        const a = nakesAkun().find(x => x.id === d.id); if (!a) return false;
+        a.aktif = a.aktif === false; UI.toast(`Akun ${a.nama} ${a.aktif ? 'diaktifkan' : 'dinonaktifkan'}.`); return;
+      }
+      case 'akun-izin': {
+        const a = nakesAkun().find(x => x.id === d.id); if (!a) return false;
+        a.kelolaAturan = !a.kelolaAturan;
+        UI.toast(`${a.nama}: ${a.kelolaAturan ? 'boleh' : 'tidak boleh'} kelola aturan SPK.`); return;
+      }
+      case 'akun-hapus': {
+        const a = nakesAkun().find(x => x.id === d.id); if (!a) return false;
+        if (beban(a.id)) { UI.toast(`${a.nama} masih memegang ${beban(a.id)} konsultasi atau rujukan. Nonaktifkan saja akunnya.`); return false; }
+        UI.confirmBox(`Hapus akun ${a.nama}?`, 'Akun ini tidak bisa masuk lagi dan tidak bisa dikembalikan.', 'akun-hapus-ya', { id: a.id });
+        return false;
+      }
+      case 'akun-hapus-ya': {
+        const a = nakesAkun().find(x => x.id === d.id); if (!a || beban(a.id)) return false;
+        db().akun = db().akun.filter(x => x.id !== a.id); UI.closeModal(); UI.toast('Akun dihapus.'); return;
       }
       case 'simulasi': {
         const n = db().sos.length;
@@ -204,15 +262,30 @@ window.Views = window.Views || {};
     return false;
   }
 
+  function submit(name, f) {
+    if (name !== 'akun') return false;
+    const nama = f.elements.nama.value.trim(), email = f.elements.email.value.trim().toLowerCase(), pw = f.elements.password.value;
+    const a = f.dataset.id ? nakesAkun().find(x => x.id === f.dataset.id) : null;
+    if (!nama || !/^\S+@\S+\.\S+$/.test(email)) { UI.toast('Isi nama dan email dengan benar.'); return false; }
+    if (db().akun.some(x => x.email === email && x !== a)) { UI.toast('Email itu sudah dipakai akun lain.'); return false; }
+    if (!a && pw.length < 6) { UI.toast('Kata sandi minimal 6 karakter.'); return false; }
+    if (pw && pw.length < 6) { UI.toast('Kata sandi minimal 6 karakter.'); return false; }
+    const data = { nama, email, jabatan: f.elements.jabatan.value, kelolaAturan: f.elements.izin.checked };
+    if (a) { Object.assign(a, data); if (pw) a.password = pw; }
+    else db().akun.push({ id: Store.uid('nk'), role: AKUN_ROLE, aktif: true, rsId: App.user.rsId, password: pw, ...data });
+    UI.closeModal(); UI.toast(a ? 'Akun diperbarui.' : 'Akun tenaga kesehatan dibuat.'); return;
+  }
+
   Views.admin = {
     label: 'RS',
-    menu: [
+    menu: () => [
       { id: 'dasbor', label: 'SOS aktif', icon: 'ambulance', badge: () => aktif().filter(s => s.status === 'Baru').length },
       { id: 'rujukan', label: 'Rujukan masuk', icon: 'inbox', badge: () => db().rujukan.filter(r => r.status === 'Menunggu').length },
+      { id: 'akun', label: 'Akun nakes', icon: 'users' },
       { id: 'riwayat', label: 'Riwayat SOS', icon: 'history' }
     ],
-    render: r => ({ dasbor, rujukan, riwayat }[r]()),
-    side: r => (r === 'rujukan' ? '' : panelRujukan()) + panelRingkas() + panelSimulasi(),
-    act, submit: () => false
+    render: r => ({ dasbor, rujukan, akun, riwayat }[r]()),
+    side: r => (r === 'rujukan' || r === 'akun' ? '' : panelRujukan()) + panelRingkas() + panelSimulasi(),
+    act, submit
   };
 })();

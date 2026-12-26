@@ -1,0 +1,462 @@
+{
+ "versi": 1,
+ "variabel": [
+  {
+   "id": "A1",
+   "kelompok": "Antropometri",
+   "label": "TB/U kurang dari −3 SD",
+   "sumber": "ukur"
+  },
+  {
+   "id": "A2",
+   "kelompok": "Antropometri",
+   "label": "TB/U −3 sampai kurang dari −2 SD",
+   "sumber": "ukur"
+  },
+  {
+   "id": "A3",
+   "kelompok": "Antropometri",
+   "label": "TB/U −2 sampai kurang dari −1 SD",
+   "sumber": "ukur"
+  },
+  {
+   "id": "A4",
+   "kelompok": "Antropometri",
+   "label": "Tinggi tidak naik 2 bulan",
+   "sumber": "ukur"
+  },
+  {
+   "id": "A5",
+   "kelompok": "Antropometri",
+   "label": "BB/U kurang dari −2 SD",
+   "sumber": "ukur"
+  },
+  {
+   "id": "B1",
+   "kelompok": "Riwayat lahir",
+   "label": "BBLR (berat lahir kurang dari 2.500 g)",
+   "sumber": "lahir"
+  },
+  {
+   "id": "B2",
+   "kelompok": "Riwayat lahir",
+   "label": "Panjang lahir kurang dari 48 cm",
+   "sumber": "lahir"
+  },
+  {
+   "id": "B3",
+   "kelompok": "Riwayat lahir",
+   "label": "Prematur (kurang dari 37 minggu)",
+   "sumber": "lahir"
+  },
+  {
+   "id": "P1",
+   "kelompok": "Penyakit anak",
+   "label": "Diare berulang",
+   "sumber": "pasien"
+  },
+  {
+   "id": "P2",
+   "kelompok": "Penyakit anak",
+   "label": "ISPA berulang",
+   "sumber": "pasien"
+  },
+  {
+   "id": "P3",
+   "kelompok": "Penyakit anak",
+   "label": "Cacingan",
+   "sumber": "pasien"
+  },
+  {
+   "id": "P4",
+   "kelompok": "Penyakit anak",
+   "label": "Penyakit kronis (diisi tenaga kesehatan)",
+   "sumber": "nakes"
+  },
+  {
+   "id": "L1",
+   "kelompok": "Lingkungan",
+   "label": "Air atau jamban tidak layak",
+   "sumber": "pasien"
+  },
+  {
+   "id": "G1",
+   "kelompok": "Asupan anak",
+   "label": "Tidak ASI eksklusif",
+   "sumber": "pasien"
+  },
+  {
+   "id": "G2",
+   "kelompok": "Asupan anak",
+   "label": "Frekuensi makan kurang",
+   "sumber": "pasien"
+  },
+  {
+   "id": "G3",
+   "kelompok": "Asupan anak",
+   "label": "Protein hewani kurang dari 1 kali sehari",
+   "sumber": "pasien"
+  },
+  {
+   "id": "G4",
+   "kelompok": "Asupan anak",
+   "label": "Keragaman pangan kurang dari 5 kelompok",
+   "sumber": "pasien"
+  },
+  {
+   "id": "G5",
+   "kelompok": "Asupan anak",
+   "label": "Nafsu makan rendah",
+   "sumber": "pasien"
+  },
+  {
+   "id": "I1",
+   "kelompok": "Data ibu",
+   "label": "Tinggi ibu kurang dari 150 cm",
+   "sumber": "nakes"
+  },
+  {
+   "id": "I2",
+   "kelompok": "Data ibu",
+   "label": "LILA kurang dari 23,5 cm (KEK)",
+   "sumber": "nakes"
+  },
+  {
+   "id": "I3",
+   "kelompok": "Data ibu",
+   "label": "Anemia (Hb kurang dari 11 g/dL)",
+   "sumber": "nakes"
+  },
+  {
+   "id": "I4",
+   "kelompok": "Data ibu",
+   "label": "Tablet tambah darah tidak rutin",
+   "sumber": "nakes"
+  },
+  {
+   "id": "I5",
+   "kelompok": "Data ibu",
+   "label": "Jarak kehamilan kurang dari 24 bulan",
+   "sumber": "nakes"
+  },
+  {
+   "id": "I6",
+   "kelompok": "Data ibu",
+   "label": "Usia ibu kurang dari 20 atau lebih dari 35 tahun",
+   "sumber": "nakes"
+  }
+ ],
+ "perantara": {
+  "MA": "Masalah asupan",
+  "MI": "Masalah infeksi",
+  "ML": "Riwayat lahir berisiko",
+  "MB": "Faktor ibu",
+  "RS": "Risiko stunting anak",
+  "RJ": "Risiko kehamilan"
+ },
+ "aturan": [
+  {
+   "id": "R01",
+   "jika": [
+    "G3"
+   ],
+   "maka": "MA",
+   "cf": 0.7,
+   "aktif": true
+  },
+  {
+   "id": "R02",
+   "jika": [
+    "G2"
+   ],
+   "maka": "MA",
+   "cf": 0.6,
+   "aktif": true
+  },
+  {
+   "id": "R03",
+   "jika": [
+    "G4"
+   ],
+   "maka": "MA",
+   "cf": 0.6,
+   "aktif": true
+  },
+  {
+   "id": "R04",
+   "jika": [
+    "G1"
+   ],
+   "maka": "MA",
+   "cf": 0.4,
+   "aktif": true
+  },
+  {
+   "id": "R05",
+   "jika": [
+    "G5"
+   ],
+   "maka": "MA",
+   "cf": 0.5,
+   "aktif": true
+  },
+  {
+   "id": "R06",
+   "jika": [
+    "P1"
+   ],
+   "maka": "MI",
+   "cf": 0.7,
+   "aktif": true
+  },
+  {
+   "id": "R07",
+   "jika": [
+    "P2"
+   ],
+   "maka": "MI",
+   "cf": 0.5,
+   "aktif": true
+  },
+  {
+   "id": "R08",
+   "jika": [
+    "P3"
+   ],
+   "maka": "MI",
+   "cf": 0.6,
+   "aktif": true
+  },
+  {
+   "id": "R09",
+   "jika": [
+    "P4"
+   ],
+   "maka": "MI",
+   "cf": 0.8,
+   "aktif": true
+  },
+  {
+   "id": "R10",
+   "jika": [
+    "L1"
+   ],
+   "maka": "MI",
+   "cf": 0.4,
+   "aktif": true
+  },
+  {
+   "id": "R11",
+   "jika": [
+    "B1"
+   ],
+   "maka": "ML",
+   "cf": 0.7,
+   "aktif": true
+  },
+  {
+   "id": "R12",
+   "jika": [
+    "B2"
+   ],
+   "maka": "ML",
+   "cf": 0.7,
+   "aktif": true
+  },
+  {
+   "id": "R13",
+   "jika": [
+    "B3"
+   ],
+   "maka": "ML",
+   "cf": 0.5,
+   "aktif": true
+  },
+  {
+   "id": "R14",
+   "jika": [
+    "I1"
+   ],
+   "maka": "MB",
+   "cf": 0.5,
+   "aktif": true
+  },
+  {
+   "id": "R15",
+   "jika": [
+    "I2"
+   ],
+   "maka": "MB",
+   "cf": 0.7,
+   "aktif": true
+  },
+  {
+   "id": "R16",
+   "jika": [
+    "I3"
+   ],
+   "maka": "MB",
+   "cf": 0.6,
+   "aktif": true
+  },
+  {
+   "id": "R20",
+   "jika": [
+    "A1"
+   ],
+   "maka": "RS",
+   "cf": 1.0,
+   "aktif": true
+  },
+  {
+   "id": "R21",
+   "jika": [
+    "A2"
+   ],
+   "maka": "RS",
+   "cf": 0.9,
+   "aktif": true
+  },
+  {
+   "id": "R22",
+   "jika": [
+    "A3"
+   ],
+   "maka": "RS",
+   "cf": 0.5,
+   "aktif": true
+  },
+  {
+   "id": "R23",
+   "jika": [
+    "A4"
+   ],
+   "maka": "RS",
+   "cf": 0.6,
+   "aktif": true
+  },
+  {
+   "id": "R24",
+   "jika": [
+    "MA"
+   ],
+   "maka": "RS",
+   "cf": 0.6,
+   "aktif": true
+  },
+  {
+   "id": "R25",
+   "jika": [
+    "MI"
+   ],
+   "maka": "RS",
+   "cf": 0.5,
+   "aktif": true
+  },
+  {
+   "id": "R26",
+   "jika": [
+    "ML"
+   ],
+   "maka": "RS",
+   "cf": 0.4,
+   "aktif": true
+  },
+  {
+   "id": "R27",
+   "jika": [
+    "MB"
+   ],
+   "maka": "RS",
+   "cf": 0.3,
+   "aktif": true
+  },
+  {
+   "id": "R28",
+   "jika": [
+    "MA",
+    "MI"
+   ],
+   "maka": "RS",
+   "cf": 0.8,
+   "aktif": true
+  },
+  {
+   "id": "R29",
+   "jika": [
+    "A5"
+   ],
+   "maka": "RS",
+   "cf": 0.4,
+   "aktif": true
+  },
+  {
+   "id": "R30",
+   "jika": [
+    "I2"
+   ],
+   "maka": "RJ",
+   "cf": 0.7,
+   "aktif": true
+  },
+  {
+   "id": "R31",
+   "jika": [
+    "I3"
+   ],
+   "maka": "RJ",
+   "cf": 0.6,
+   "aktif": true
+  },
+  {
+   "id": "R32",
+   "jika": [
+    "I4"
+   ],
+   "maka": "RJ",
+   "cf": 0.4,
+   "aktif": true
+  },
+  {
+   "id": "R33",
+   "jika": [
+    "I1"
+   ],
+   "maka": "RJ",
+   "cf": 0.4,
+   "aktif": true
+  },
+  {
+   "id": "R34",
+   "jika": [
+    "I5"
+   ],
+   "maka": "RJ",
+   "cf": 0.4,
+   "aktif": true
+  },
+  {
+   "id": "R35",
+   "jika": [
+    "I6"
+   ],
+   "maka": "RJ",
+   "cf": 0.3,
+   "aktif": true
+  }
+ ],
+ "rekomendasi": {
+  "MA": "Beri protein hewani (telur, ikan, hati ayam, daging) setiap hari. Atur makan 3 kali utama dan 2 kali selingan, dan tambah ragam pangan sampai 5 kelompok atau lebih.",
+  "MI": "Jaga kebersihan: cuci tangan dengan sabun, pakai air bersih dan jamban sehat. Saat anak sakit tetap beri makan sedikit-sedikit tapi sering, dan periksakan ke puskesmas bila diare atau batuk tidak membaik.",
+  "ML": "Timbang dan ukur panjang badan anak tiap bulan di posyandu supaya pertumbuhannya terpantau lebih dekat.",
+  "MB": "Ibu perlu menjaga gizinya sendiri: makan lebih beragam dan minum tablet tambah darah sesuai anjuran bidan atau dokter.",
+  "RJ": "Kehamilan ibu perlu pemantauan lebih dekat. Periksakan kehamilan secara rutin ke bidan atau dokter.",
+  "tinggi": "Sebaiknya anak diperiksa langsung di puskesmas atau rumah sakit. Tenaga kesehatan akan membantu bila perlu rujukan.",
+  "rendah": "Pertumbuhan anak sesuai. Lanjutkan makan beragam dan ukur anak tiap bulan.",
+  "ibu": {
+   "hamil": "Selama hamil tambah porsi makan dan lauk protein (telur, ikan, tempe), makan sayur dan buah, dan minum tablet tambah darah sesuai anjuran.",
+   "nifas": "Masa nifas butuh makan lebih sering dengan protein dan zat besi (hati ayam, telur, sayur hijau) serta cukup minum.",
+   "menyusui": "Saat menyusui tambah porsi makan dan minum, makan lauk protein dan sayur buah setiap hari, dan beri ASI eksklusif sampai 6 bulan."
+  }
+ }
+}

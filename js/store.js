@@ -1,9 +1,10 @@
 /* store.js: memuat data contoh dari folder data/ dan menyimpan perubahan
-   (balasan chat, status SOS, rujukan) di browser ini. Data asli nanti dari Firestore. */
+   (rekomendasi, balasan chat, status SOS, rujukan, akun tenaga kesehatan, basis aturan SPK)
+   di browser ini. Data asli nanti dari Firestore. */
 const Store = (() => {
-  const KEY = 'cegahku.demo.v1';
+  const KEY = 'cegahku.demo.v2';
   const TIME_KEYS = ['waktu', 'masuk', 'selesai'];
-  let db = { konsultasi: [], sos: [], rujukan: [], ketersediaan: {} };
+  let db = { konsultasi: [], sos: [], rujukan: [], akun: [], aturan: { versi: 1, variabel: [], aturan: [], rekomendasi: {}, perantara: {} }, ketersediaan: {} };
 
   async function getJSON(path) {
     const res = await fetch(path);
@@ -32,23 +33,24 @@ const Store = (() => {
   function readSaved() {
     try {
       const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
-      return saved && saved.version === 1 ? saved.db : null;
+      return saved && saved.version === 2 ? saved.db : null;
     } catch (e) { return null; }
   }
 
   async function load() {
     const saved = readSaved();
     if (saved) { db = saved; return; }
-    const [konsultasi, sos, rujukan] = await Promise.all([
-      getJSON('data/konsultasi.json'), getJSON('data/sos.json'), getJSON('data/rujukan.json')
+    const [konsultasi, sos, rujukan, akun, aturan] = await Promise.all([
+      getJSON('data/konsultasi.json'), getJSON('data/sos.json'), getJSON('data/rujukan.json'),
+      getJSON('data/akun.json'), getJSON('data/aturan.json')
     ]);
-    db = { konsultasi, sos, rujukan, ketersediaan: {} };
+    db = { konsultasi, sos, rujukan, akun, aturan, ketersediaan: {} };
     shiftTimes(db);
     save();
   }
 
   function save() {
-    try { localStorage.setItem(KEY, JSON.stringify({ version: 1, db })); } catch (e) { /* penyimpanan tidak tersedia */ }
+    try { localStorage.setItem(KEY, JSON.stringify({ version: 2, db })); } catch (e) { /* penyimpanan tidak tersedia */ }
   }
 
   // Dipanggil saat tab lain mengubah data (misal dokter membuat rujukan, admin melihatnya).

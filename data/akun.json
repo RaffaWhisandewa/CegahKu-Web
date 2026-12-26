@@ -1,0 +1,46 @@
+[
+ {
+  "id": "dok-1",
+  "email": "dokter@cegahku.id",
+  "password": "demo123",
+  "role": "nakes",
+  "nama": "dr. Ratna Prameswari",
+  "jabatan": "Dokter spesialis anak",
+  "aktif": true,
+  "kelolaAturan": true,
+  "rsId": "rs-1"
+ },
+ {
+  "id": "dok-2",
+  "email": "bidan@cegahku.id",
+  "password": "demo123",
+  "role": "nakes",
+  "nama": "Bidan Sri Lestari",
+  "jabatan": "Bidan puskesmas",
+  "aktif": true,
+  "kelolaAturan": false,
+  "rsId": "rs-1"
+ },
+ {
+  "id": "dok-3",
+  "email": "gizi@cegahku.id",
+  "password": "demo123",
+  "role": "nakes",
+  "nama": "Sari Utami, S.Gz",
+  "jabatan": "Ahli gizi",
+  "aktif": true,
+  "kelolaAturan": true,
+  "rsId": "rs-1"
+ },
+ {
+  "id": "adm-1",
+  "email": "admin@cegahku.id",
+  "password": "demo123",
+  "role": "admin",
+  "nama": "Dewi Anggraini",
+  "jabatan": "Registrasi RS Mitra Sehat",
+  "aktif": true,
+  "kelolaAturan": false,
+  "rsId": "rs-1"
+ }
+]
